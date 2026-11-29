@@ -19,7 +19,9 @@ When TYPO3 has rendered a page and before it is cached, the extension
 1. computes the canonical text of the page as defined in Annex A of the
    specification and stores its SHA-256 as `contentHash` in the provenance
    record emitted by the core extension,
-2. sets `key` to the URL of the public key and raises `cpsConformance` to 3,
+2. sets `url` to the page's URL in its language, so the signed record cannot
+   be served from another site, sets `key` to the URL of the public key and
+   raises `cpsConformance` to 3,
 3. canonicalises the record with JCS (RFC 8785) and signs it with Ed25519,
 4. writes the signed record back into the page.
 

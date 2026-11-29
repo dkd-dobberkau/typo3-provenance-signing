@@ -48,6 +48,32 @@ final class PageSignerTest extends UnitTestCase
     }
 
     #[Test]
+    public function documentUrlIsSignedAsUrl(): void
+    {
+        $store = new KeyStore($this->directory);
+        $key = $store->generate();
+
+        $signed = $this->pageSigner($store)->signHtml($this->page('<p>Signed claim</p>'), self::KEY_BASE, false, 'https://example.org/page');
+        $record = $this->extractRecord($signed);
+
+        self::assertSame('https://example.org/page', $record->url);
+        self::assertTrue($this->recordSigner()->verify($signed, $record, $key->publicKey));
+        $record->url = 'https://copy.example/page';
+        self::assertFalse($this->recordSigner()->verify($signed, $record, $key->publicKey));
+    }
+
+    #[Test]
+    public function recordWithoutDocumentUrlHasNoUrl(): void
+    {
+        $store = new KeyStore($this->directory);
+        $store->generate();
+
+        $record = $this->extractRecord($this->pageSigner($store)->signHtml($this->page('<p>x</p>'), self::KEY_BASE));
+
+        self::assertObjectNotHasProperty('url', $record);
+    }
+
+    #[Test]
     public function signedPageCarriesTheCanonicalTextItHashed(): void
     {
         $store = new KeyStore($this->directory);

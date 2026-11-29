@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- The signed record carries `url`, the page's URL in its language, as required
+  by the next specification draft (Annex A.5.2 step 2): a verifier rejects the
+  record when it is served from another origin.
 - Revision log: each new signed record of a page and language is kept in
   `tx_provenancesigning_revision` with its canonical text and the request
   that produced it (HTML or Markdown); only cached live renders. Backend
@@ -29,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - The level of a signed record comes from `ConformanceLevel` of the core: L3
   when signed, L4 when the audit endpoint is installed as well, L1 for an
   incomplete record.
+- `key` percent-encodes the key id as one path segment, and the key document
+  decodes it (specification Section 3.4).
+- Conformance vectors refreshed from the conformance repository, adding
+  `08-record-media`, `09-record-url` and the fact vectors.
 
 ### Fixed
 

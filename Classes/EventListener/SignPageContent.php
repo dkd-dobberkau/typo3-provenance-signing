@@ -10,6 +10,7 @@ use CmsProvenance\ProvenanceSigning\Revision\RevisionLog;
 use CmsProvenance\ProvenanceSigning\Signing\PageSigner;
 use CmsProvenance\ProvenanceSigning\Signing\SignedPage;
 use CmsProvenance\ProvenanceSigning\WellKnown\KeysHandler;
+use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Context\Context;
@@ -53,7 +54,8 @@ final readonly class SignPageContent
             $signedPage = $this->pageSigner->signPage(
                 $this->getContent($event),
                 $keyBaseUrl,
-                ExtensionManagementUtility::isLoaded('provenance_audit')
+                ExtensionManagementUtility::isLoaded('provenance_audit'),
+                $this->documentUrl($site, $request)
             );
             if ($signedPage === null) {
                 return;
@@ -65,6 +67,27 @@ final readonly class SignPageContent
             // An unsigned page is still a valid L2 page; never break delivery over a signature.
             $this->logger->error('Provenance signing failed: ' . $exception->getMessage(), ['exception' => $exception]);
         }
+    }
+
+    /**
+     * The URL of the rendered page in its language, without query arguments,
+     * so that it matches the page's canonical URL.
+     */
+    private function documentUrl(Site $site, ServerRequestInterface $request): ?string
+    {
+        $pageInformation = $request->getAttribute('frontend.page.information');
+        if (!$pageInformation instanceof PageInformation) {
+            return null;
+        }
+        $language = $request->getAttribute('language');
+
+        return $this->urlResolver->resolve(
+            $site->getRouter()->generateUri(
+                $pageInformation->getId(),
+                ['_language' => $language instanceof SiteLanguage ? $language : 0]
+            ),
+            $request
+        );
     }
 
     private function storeForAudit(AfterCacheableContentIsGeneratedEvent $event, \stdClass $signedRecord): void

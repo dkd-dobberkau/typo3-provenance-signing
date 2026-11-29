@@ -57,6 +57,7 @@ final class SignedPageTest extends FunctionalTestCase
         self::assertSame($key->keyId, $record->signature->keyId);
         self::assertSame('http://localhost/.well-known/content-provenance/keys/' . $key->keyId, $record->key);
         self::assertSame(3, $record->cpsConformance);
+        self::assertSame('http://localhost/', $record->url);
         self::assertTrue((new RecordSigner(new CanonicalText(), new JsonCanonicalizer()))->verify($html, $record, $key->publicKey));
     }
 

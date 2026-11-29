@@ -37,7 +37,7 @@ final readonly class KeysHandler implements WellKnownHandlerInterface
             return $this->respond(['keys' => array_map($this->describe(...), $this->keyStore->publicKeys())]);
         }
 
-        $key = $this->keyStore->find($remainder);
+        $key = $this->keyStore->find(rawurldecode($remainder));
         return $key !== null ? $this->respond($this->describe($key)) : new JsonResponse(['error' => 'unknown key'], 404);
     }
 
