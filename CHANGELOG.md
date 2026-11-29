@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Command `provenance:registry:challenge` and endpoint
+  `/.well-known/content-provenance/registry-challenge`: answer a registry's
+  challenge with a response signed by the site key, served for one hour, so a
+  registry can issue an identity attestation (draft for the next specification
+  version).
 - The signed record carries `url`, the page's URL in its language, as required
   by the next specification draft (Annex A.5.2 step 2): a verifier rejects the
   record when it is served from another origin.

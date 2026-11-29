@@ -17,6 +17,8 @@ services:
     public: true
   CmsProvenance\ProvenanceSigning\Command\ListKeysCommand:
     public: true
+  CmsProvenance\ProvenanceSigning\Command\RegistryChallengeCommand:
+    public: true
 
   # Public for the backend module of this extension and for tests
   CmsProvenance\ProvenanceSigning\Revision\RevisionLog:

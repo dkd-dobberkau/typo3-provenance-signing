@@ -71,6 +71,22 @@ Public keys are published as JWK:
 - `/.well-known/content-provenance/keys` — all keys, including retired ones
 - `/.well-known/content-provenance/keys/{keyId}` — one key, as linked from a record's `key`
 
+### Registry challenge
+
+A registry can attest that a site and its key belong to a publisher (identity
+attestation, a draft for the next specification version). Before it does, it
+issues a nonce and expects an answer signed with the site key:
+
+```bash
+vendor/bin/typo3 provenance:registry:challenge did:web:cms-provenance.org:registry <nonce>
+vendor/bin/typo3 provenance:registry:challenge --remove   # withdraw it early
+```
+
+The answer is served for one hour at
+`/.well-known/content-provenance/registry-challenge` and stored in
+`var/provenance-registry/`. Use `--site` when there is more than one site and
+`--url` when the site base has no host.
+
 ## Requirements
 
 - TYPO3 13.4 LTS or 14
